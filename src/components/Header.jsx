@@ -1,24 +1,20 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-  Phone, Mail, GraduationCap, ChevronDown, Menu, X, Globe, Smartphone, Layers, ShoppingCart, Cloud,
-  Megaphone, Target, Search, MapPin, Users, PenTool, Palette, Camera, Clapperboard, Bot,
-  MessageCircle, Filter, Store, ShoppingBag, Rocket, School, FileCheck, CalendarCheck, UserCheck,
-  Building2, Workflow, HelpCircle, Briefcase, Clock,
+  Phone, Mail, GraduationCap, ChevronDown, Menu, X, Store, ShoppingBag, Rocket, School, FileCheck,
+  CalendarCheck, UserCheck, Building2, Workflow, HelpCircle, Briefcase, Clock,
 } from "lucide-react";
 import HashLink from "./HashLink";
 import { SITE } from "../data/site";
+import { SERVICE_GROUPS, servicesIn } from "../data/services";
 import { InstagramIcon, FacebookIcon, LinkedinIcon, YoutubeIcon } from "./BrandIcons";
 
 const MEGA = [
   {
+    // Built from the services data, so the menu always matches the Services section
     label: "Services",
-    cols: [
-      ["Development", [[Globe, "Website Development", "/#svc-web"], [Smartphone, "Mobile App Development", "/#svc-app"], [Layers, "SaaS & Custom Software", "/#svc-saas"], [ShoppingCart, "E-commerce Development", "/#svc-ecom"], [Store, "Marketplace Handling", "/#svc-market"], [Cloud, "Cloud & Maintenance", "/#svc-cloud"]]],
-      ["Digital Marketing", [[Megaphone, "Social Media Marketing", "/#svc-smm"], [Target, "Google & Meta Ads", "/#svc-ads"], [Search, "SEO & Local SEO", "/#svc-seo"], [MapPin, "Google Business Profile", "/#svc-seo"], [Users, "Influencer Marketing", "/#svc-inf"]]],
-      ["Creative", [[PenTool, "UI/UX Design", "/#svc-design"], [Palette, "Branding & Logo", "/#svc-design"], [Camera, "Product Shoots", "/#svc-video"], [Clapperboard, "Reels & Video", "/#svc-video"]]],
-      ["AI & Growth", [[Bot, "AI Chatbots", "/#svc-ai"], [MessageCircle, "WhatsApp Automation", "/#svc-ai"], [Filter, "Lead Generation & CRM", "/#svc-crm"], [ShoppingBag, "Amazon · Flipkart · Meesho · Etsy", "/#svc-market"]]],
-    ],
+    services: true,
+    cols: SERVICE_GROUPS.map((g) => [g.title, servicesIn(g.key).map((s) => [s.icon, s.menu || s.title, `/#svc-${s.key}`])]),
     promo: { title: "Not sure what you need?", text: "Get a free consultation and a clear roadmap for your business.", cta: "Talk to an Expert", to: "/#contact" },
   },
   {
@@ -38,6 +34,7 @@ export default function Header() {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMega, setOpenMega] = useState(null);
+  const [openCol, setOpenCol] = useState(null); // phones: expanded services category
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -47,11 +44,12 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => { setMenuOpen(false); setOpenMega(null); }, [pathname]);
+  useEffect(() => { setMenuOpen(false); setOpenMega(null); setOpenCol(null); }, [pathname]);
 
   const close = (e) => {
     setMenuOpen(false);
     setOpenMega(null);
+    setOpenCol(null);
     e?.currentTarget?.blur?.();
   };
 
@@ -92,16 +90,29 @@ export default function Header() {
                   onClick={() => setOpenMega(openMega === i ? null : i)}>
                   {m.label} <ChevronDown />
                 </button>
-                <div className="mega">
-                  <div className={`mega-inner${m.cols.length === 3 ? " cols-3" : ""}`}>
-                    {m.cols.map(([title, items]) => (
-                      <div className="mega-col" key={title}>
-                        <h5>{title}</h5>
-                        {items.map(([Icon, label, to]) => (
-                          <HashLink key={label} to={to} onClick={close}><Icon /> {label}</HashLink>
-                        ))}
-                      </div>
-                    ))}
+                <div className={`mega${m.services ? " mega-services" : ""}`}>
+                  <div className={`mega-inner${m.cols.length === 3 ? " cols-3" : ""}${m.services ? " has-strip" : ""}`}>
+                    {m.cols.map(([title, items], ci) => {
+                      const colId = `mega-${i}-${ci}`;
+                      const expanded = openCol === colId;
+                      return (
+                        <div className={`mega-col${expanded ? " expanded" : ""}`} key={title}>
+                          <h5>{title}</h5>
+                          {/* phones: each services category is a collapsible group */}
+                          {m.services && (
+                            <button type="button" className="mega-col-toggle" aria-expanded={expanded} aria-controls={`${colId}-links`}
+                              onClick={() => setOpenCol(expanded ? null : colId)}>
+                              {title} <span>{items.length}</span> <ChevronDown />
+                            </button>
+                          )}
+                          <div className="mega-links" id={`${colId}-links`}>
+                            {items.map(([Icon, label, to]) => (
+                              <HashLink key={label} to={to} onClick={close}><Icon /> {label}</HashLink>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
                     <div className="mega-promo">
                       <div><b>{m.promo.title}</b><p>{m.promo.text}</p></div>
                       <HashLink to={m.promo.to} enquiry={m.promo.enquiry} className="btn btn-primary" onClick={close}>{m.promo.cta}</HashLink>

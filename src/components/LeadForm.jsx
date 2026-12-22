@@ -32,8 +32,9 @@ function detailsHtml(d, isTraining, wa) {
  *
  * variant: "business" | "training"
  * interests: options for the "Interested in" dropdown
+ * interestGroups: optional [{ label, options }] to show the same options under <optgroup> headings
  */
-export default function LeadForm({ variant = "business", formName, interests }) {
+export default function LeadForm({ variant = "business", formName, interests, interestGroups }) {
   const formRef = useRef(null);
   const [interest, setInterest] = useState("");
   const [status, setStatus] = useState(null); // {type, msg}
@@ -143,7 +144,11 @@ export default function LeadForm({ variant = "business", formName, interests }) 
         <div className={`field${isTraining ? " full" : ""}`}><label htmlFor={`${variant}-interest`}>{isTraining ? "Interested in" : "I'm interested in"} <span className="req">*</span></label>
           <select id={`${variant}-interest`} name="interest" required value={interest} onChange={(e) => setInterest(e.target.value)}>
             <option value="">{isTraining ? "Select a course / program" : "Select a service"}</option>
-            {interests.map((o) => <option key={o}>{o}</option>)}
+            {interestGroups
+              ? interestGroups.map((g) => (
+                <optgroup key={g.label} label={g.label}>{g.options.map((o) => <option key={o}>{o}</option>)}</optgroup>
+              ))
+              : interests.map((o) => <option key={o}>{o}</option>)}
           </select></div>
 
         {isTraining ? (

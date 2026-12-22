@@ -5,7 +5,7 @@ import HashLink from "./HashLink";
 import { SITE, waLink } from "../data/site";
 import { WhatsAppIcon, InstagramIcon, FacebookIcon, LinkedinIcon, YoutubeIcon } from "./BrandIcons";
 
-const DEV_COL = ["Development", [["Website Development", "/#svc-web"], ["App Development", "/#svc-app"], ["SaaS & Software", "/#svc-saas"], ["E-commerce", "/#svc-ecom"], ["Marketplace Handling", "/#svc-market"], ["Cloud & Hosting", "/#svc-cloud"]]];
+const DEV_COL = ["Development", [["Website Development", "/#svc-web"], ["App Development", "/#svc-app"], ["SaaS & Software", "/#svc-saas"], ["E-commerce", "/#svc-ecom"], ["Marketplace Handling", "/#svc-market"], ["Cloud Solutions", "/#svc-cloud"], ["All Services", "/#services"]]];
 const MKT_COL = ["Marketing", [["Social Media", "/#svc-smm"], ["Google & Meta Ads", "/#svc-ads"], ["SEO & GMB", "/#svc-seo"], ["Influencer Marketing", "/#svc-inf"], ["Growth Plans", "/#plans"]]];
 const COMPANY_LINKS = [["About Us", "/about"], ["Industries", "/#industries"], ["Technologies", "/#tech"], ["Our Process", "/#process"], ["Careers", "/#careers"], ["FAQ", "/#faq"]];
 const TRAINING_COL = ["Training", [["Skill Academy", "/training"], ["Courses", "/training#courses"], ["Internships", "/training#internship"], ["School Programs", "/training#school"], ["Enroll Now", "/training#enroll"]]];

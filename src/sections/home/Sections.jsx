@@ -8,7 +8,7 @@ import HashLink from "../../components/HashLink";
 import LeadForm from "../../components/LeadForm";
 import { SectionHead, CountUp } from "../../components/ui";
 import { INDUSTRIES, TECH, PLANS, COMPARE, PROCESS } from "../../data/home";
-import { BUSINESS_INTERESTS, SERVICES } from "../../data/services";
+import { BUSINESS_INTERESTS, BUSINESS_INTEREST_GROUPS, SERVICES } from "../../data/services";
 import { SITE, waLink } from "../../data/site";
 import { IMG, img } from "../../data/images";
 
@@ -47,9 +47,9 @@ export function Statement() {
 
 export function AiSolutions() {
   const cards = [
-    [Sparkles, "AI Consulting & Custom Development", "AI-powered tools, assistants and integrations designed around your business process — built to scale.", "AI Automation & Chatbots"],
-    [Workflow, "Smart Workflow & Automation", "Automate follow-ups, lead routing, reports and repetitive tasks across WhatsApp, email, CRM and sheets.", "AI Automation & Chatbots"],
-    [BarChart3, "Analytics & Decision Dashboards", "Live KPI dashboards that bring sales, marketing and operations data together for smarter decisions.", "SaaS & Custom Software"],
+    [Sparkles, "AI Consulting & Custom Development", "AI-powered tools, assistants and integrations designed around your business process — built to scale.", "AI/ML & Automation"],
+    [Workflow, "Smart Workflow & Automation", "Automate follow-ups, lead routing, reports and repetitive tasks across WhatsApp, email, CRM and sheets.", "AI/ML & Automation"],
+    [BarChart3, "Analytics & Decision Dashboards", "Live KPI dashboards that bring sales, marketing and operations data together for smarter decisions.", "Software & SaaS Development"],
   ];
   return (
     <section className="section" id="ai">
@@ -338,7 +338,7 @@ export function Contact() {
             </div>
           </div>
         </div>
-        <LeadForm variant="business" formName="Business Enquiry" interests={BUSINESS_INTERESTS} />
+        <LeadForm variant="business" formName="Business Enquiry" interests={BUSINESS_INTERESTS} interestGroups={BUSINESS_INTEREST_GROUPS} />
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ npm run build    # live karne ke liye "dist" folder banata hai
 ```
 public/logo.png            → Logo
 src/data/site.js           → ⭐ Phone, WhatsApp, 3 emails, social links — yahin badlein
-src/data/services.js       → 14 services (tabs) ka content
+src/data/services.js       → 37 services, 4 categories (tabs + mega menu + form) ka content
 src/data/home.js           → Industries, technologies, plans, process, FAQ
 src/data/training.js       → Courses, training FAQ
 src/pages/Home.jsx         → Main page (sab sections)
