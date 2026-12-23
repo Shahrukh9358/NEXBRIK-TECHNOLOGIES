@@ -1,4 +1,4 @@
-# Nexbrik Technologies — Website (React + Vite)
+# NEXBRIK TECHNOLOGIES — Website (React + Vite)
 
 ## Chalana (VS Code terminal me)
 
@@ -8,15 +8,51 @@ npm run dev      # http://localhost:5173 par site khulegi
 npm run build    # live karne ke liye "dist" folder banata hai
 ```
 
+## Pages
+
+| Address | Kya hai |
+|---|---|
+| `/` | Homepage |
+| `/services` | Sabhi services, 4 categories me |
+| `/services/<slug>` | Har service ka apna page (37), jaise `/services/website-development` |
+| `/about` | Company page (Careers bhi yahin) |
+| `/work` | Demo projects, sample quotation aur report |
+| `/contact` | Contact page aur form |
+| `/privacy`, `/terms` | Privacy Policy aur Terms |
+| koi galat address | 404 page |
+| `/training` | Courses, internship aur school programs. Education ka content sirf yahin rakhein |
+
+### Service pages badalna
+- **Chhoti services ke sample screen aur icons:** `src/data/serviceVisuals.js`. Nayi service jodein to yahan bhi entry daalein.
+- **Title, slug, category, key:** `src/data/services.js`. Site live hone ke baad `slug` na badlein, purane links toot jayenge.
+- **10 featured pages ka text:** `src/data/serviceDetails.js`
+- **Baaki 27 pages ka text:** `src/data/serviceDetailsStandard.js`
+- **"Most requested" me service lana ya hatana:** `services.js` me `featured: 1, 2, 3…` number (yahi order dikhta hai). Kisi standard service ko featured karna ho to uska text `serviceDetails.js` ke lambe format me likhna zaroori hai.
+- **Nayi service jodein to** `public/sitemap.xml` me bhi uska address jodein.
+
+### Homepage aur trust
+- **Our Work:** `src/data/work.js`. Asli project jodein to `demo: false` rakhein aur client se permission lein.
+- **Sample screens (stock photo ki jagah):** `src/components/Mockups.jsx`
+- **Solutions cards aur menu:** `src/data/solutions.js`
+- **Privacy aur Terms ka text:** `src/data/legal.js`. Live karne se pehle vakil ya CA se padhwa lein.
+- **Social icons:** `src/data/site.js` me poora link (`https://…`) daalte hi icon dikhne lagta hai. `#` rahega to chhupa rahega.
+- **Founder ka message:** `src/data/about.js` me `FOUNDER` bharte hi About page par dikhta hai.
+- Clients, numbers ya results tabhi likhein jab wo asli hon.
+
 ## Folder structure
 
 ```
 public/logo.png            → Logo
 src/data/site.js           → ⭐ Phone, WhatsApp, 3 emails, social links — yahin badlein
-src/data/services.js       → 37 services, 4 categories (tabs + mega menu + form) ka content
-src/data/home.js           → Industries, technologies, plans, process, FAQ
+src/data/services.js       → 37 services, 4 categories (service pages + mega menu + form) ka content
+src/data/home.js           → Industries, technologies, process, FAQ
 src/data/training.js       → Courses, training FAQ
 src/pages/Home.jsx         → Main page (sab sections)
+src/pages/Services.jsx     → Sabhi services (/services)
+src/pages/ServiceDetail.jsx → Ek service ka page (/services/<slug>)
+src/pages/About.jsx        → Company page (/about)
+src/sections/service/*     → Service page ke hisse (card, special block)
+public/sitemap.xml         → Google ke liye sabhi pages ki list
 src/pages/Training.jsx     → Training Programs page  (/training)
 src/sections/home/*        → Homepage ke sections
 src/components/*           → Header (mega menu), Footer, LeadForm, WhatsApp button…
@@ -42,7 +78,7 @@ src/styles/global.css      → Saari styling (colors upar :root me)
 
 > 🔒 Aapki personal email sirf Apps Script ki **Script Properties** me rehti hai. Website ke code, GitHub ya browser me kahin nahi dikhti, isliye client ko kabhi pata nahi chalega.
 
-> ⚠️ Jab tak `.env` me `VITE_GOOGLE_SHEET_URL` nahi daalte, form "sent" to dikhata hai, par data kahin nahi jaata. Live karne se pehle Step 1 aur 2 zaroor karein.
+> ⚠️ `.env` me EmailJS ki teeno values (ya Google Sheet ka URL) na hon to form "Thank you" nahi dikhata. Visitor ko message milta hai ki apni details WhatsApp par bhejein. `npm run build` bhi iski warning deta hai.
 
 ### Step 1 — Google Sheet + Apps Script (zaroori)
 1. Naya Google Sheet banayein (naam: "Nexbrik Leads"), phir **Extensions → Apps Script** kholein.
@@ -166,9 +202,9 @@ Form bharte hi data browser se seedha EmailJS jaata hai aur aapki email par aa j
 
 ## Live karna
 - **Vercel** (recommended): GitHub par push → vercel.com → Import → Environment Variables me `.env` wali values daalein → Deploy. (`vercel.json` already hai.)
-- **Netlify**: `npm run build` → `dist` folder https://app.netlify.com/drop par drag karein. (`public/_redirects` already hai, `/training` refresh par bhi chalega.)
-- **Hostinger / cPanel**: `dist` folder ka content `public_html` me upload karein + `.htaccess` me SPA rewrite.
+- **Netlify**: `npm run build` → `dist` folder https://app.netlify.com/drop par drag karein. Galat address par `404.html` apne aap dikhta hai.
+- **Hostinger / cPanel**: `npm run build` → `dist` folder ke **andar ki saari files** `public_html` me upload karein, chhupi hui `.htaccess` file bhi. Har badlav ke baad dobara build karke upload karein.
+- **Doosre address par live karein** (jaise `abc.vercel.app`) to Environment Variables me `VITE_SITE_URL=https://abc.vercel.app` bhi daalein. Tabhi WhatsApp par link ki photo dikhegi.
+- Build har page ki alag HTML file banata hai (`scripts/prerender.mjs`), taaki Google aur WhatsApp ko poora page mile. **Naya page jodein to** `src/entry-server.jsx` ke `PATHS` me bhi uska address likhein. Link preview ki photo: `public/og-image.jpg`.
 
 Domain `nexbriktechnologies.com` connect karein, phir Google Search Console + Analytics lagayein.
-#   N E X B R I K - T E C H N O L O G I E S  
- 

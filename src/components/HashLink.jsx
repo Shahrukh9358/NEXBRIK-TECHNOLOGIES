@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { scrollToId, selectEnquiry } from "./nav";
 
 /**
- * Link to a section: to="/#services", "/training#courses", "/#svc-web".
+ * Link to a section: to="/#services", "/training#courses".
  * On the same page it scrolls smoothly; on another page it navigates and
  * <ScrollManager> scrolls once the page has rendered.
  * enquiry="..." pre-selects that option in the contact form.

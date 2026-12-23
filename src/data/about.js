@@ -2,45 +2,46 @@ import {
   ShieldCheck, Target, Lightbulb, BadgeCheck, Eye, TrendingUp,
   Users, ReceiptIndianRupee, Lock, KeyRound, BarChart3, LifeBuoy,
 } from "lucide-react";
+import { servicePath } from "./services";
 
 // ===== About page (/about) — saara text yahin se badlein =====
 
 export const ABOUT_HERO = {
   title: "We are NEXBRIK TECHNOLOGIES",
-  text: "A software development and digital marketing company helping businesses turn ideas into products, customers and measurable growth.",
+  text: "A software development and digital marketing company for shops, clinics, schools, brands and startups in India.",
 };
 
 export const WHO_WE_ARE = [
-  "NEXBRIK TECHNOLOGIES is one accountable partner for software and digital marketing. We design and build websites, apps and custom software, then help them grow with marketing, content and automation — all under one roof.",
-  "We work with startups, local businesses, growing brands and institutions. Whether you need your first website, a scalable SaaS product or a steady flow of enquiries, you deal with one team and one point of contact — from planning to launch and support.",
+  "We build websites, apps and business software, and we also run the marketing that brings people to them. You do not have to explain your business twice to two different companies.",
+  "Before any work starts, you get the scope, timeline and cost in writing. You talk to one person from the first call to support after launch.",
 ];
 
 export const MISSION =
-  "To make modern technology and digital growth simple, affordable and accountable for every business we work with — with clear communication, fair pricing and work that delivers results.";
+  "To help local businesses use websites, software and online marketing without confusing words, unclear bills or being left alone after launch.";
 
 export const VISION =
-  "To be the partner businesses trust first when they want to build and grow in the digital world — known for honest work, reliable delivery and results that last.";
+  "To be the first call when a local business owner wants to sell, manage or grow online.";
 
 export const VALUES = [
-  [ShieldCheck, "Integrity", "We say what we will do, do what we say, and never hide costs or problems."],
-  [Target, "Ownership", "We treat every project as our own and stay accountable for the outcome, not just the task."],
-  [Lightbulb, "Innovation", "We keep learning and apply modern tools and AI where they genuinely help our clients."],
-  [BadgeCheck, "Quality", "Clean code, thoughtful design and careful testing go into everything we deliver."],
-  [Eye, "Transparency", "Clear quotations, regular updates and reports you can actually understand."],
-  [TrendingUp, "Growth", "We measure our success by how much our clients grow with us."],
+  [ShieldCheck, "We say no when needed", "If you do not need a service, or we are not the right people for it, we tell you."],
+  [Target, "One person is responsible", "You always know who to call about your project."],
+  [Lightbulb, "Simple before clever", "We suggest the smallest setup that solves the problem. You can add more later."],
+  [BadgeCheck, "Tested before handover", "We check your website or app on phone and laptop before you see it as finished."],
+  [Eye, "Problems are shared early", "If something is late or not working, you hear it from us first."],
+  [TrendingUp, "No promised numbers", "We do not guarantee sales or rankings. We show what was done and what changed."],
 ];
 
 export const WHAT_WE_DO = [
-  { key: "tech", title: "Technology", text: "Websites, mobile apps, SaaS, e-commerce, AI automation and cloud — engineered to be fast, secure and scalable.", to: "/#services", cta: "Explore services" },
-  { key: "growth", title: "Digital Growth", text: "Social media, performance ads, SEO, Google Business Profile and influencer marketing that bring real enquiries.", to: "/#svc-smm", cta: "See marketing services" },
-  { key: "ai", title: "AI & Automation", text: "WhatsApp chatbots, workflow automation and smart dashboards that save time and answer customers faster.", to: "/#svc-ai", cta: "Explore AI solutions" },
+  { key: "tech", title: "Technology", text: "Websites, mobile apps, SaaS, e-commerce, AI automation and cloud, planned around how you work.", to: "/services", cta: "Explore services" },
+  { key: "growth", title: "Digital Growth", text: "Social media, performance ads, SEO, Google Business Profile and influencer marketing, with clear reports.", to: servicePath("smm"), cta: "See marketing services" },
+  { key: "ai", title: "AI & Automation", text: "WhatsApp chatbots, workflow automation and smart dashboards that save time and answer customers faster.", to: servicePath("ai"), cta: "Explore AI solutions" },
 ];
 
 export const WHY_US = [
-  [Users, "One team for tech & marketing", "No juggling separate vendors — development, design and marketing work together."],
+  [Users, "One team for tech & marketing", "No juggling separate vendors. Development, design and marketing work together."],
   [ReceiptIndianRupee, "Clear, fixed quotations", "You know the scope, timeline and cost before work begins. No hidden charges."],
   [Lock, "NDA & confidentiality", "Your ideas, data and business information stay private. We sign an NDA on request."],
-  [KeyRound, "You own the code & accounts", "Source code, domains, ad accounts and social pages are registered in your name."],
+  [KeyRound, "You own the code & accounts", "Domains, ad accounts and social pages stay in your name, and the source code is yours after full payment."],
   [BarChart3, "Monthly reporting", "Simple reports on what was done, what it achieved and what comes next."],
   [LifeBuoy, "Support after launch", "We stay with you after go-live for fixes, updates, hosting and improvements."],
 ];

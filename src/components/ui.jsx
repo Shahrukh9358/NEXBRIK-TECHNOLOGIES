@@ -23,7 +23,7 @@ export function Faq({ items }) {
 /** Number that counts up when scrolled into view */
 export function CountUp({ end, duration = 1400 }) {
   const ref = useRef(null);
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(end); // the real number is in the page HTML; it counts up once visible
   useEffect(() => {
     const el = ref.current;
     if (!("IntersectionObserver" in window)) { setVal(end); return; }

@@ -1,4 +1,7 @@
 // ===== Company contact details — yahin se poori website me update hota hai =====
+// Live address, used for Google and link previews. Doosre domain par live karein to hosting me VITE_SITE_URL set karein.
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://nexbriktechnologies.com").replace(/\/$/, "");
+
 export const SITE = {
   name: "NEXBRIK TECHNOLOGIES",
   tagline: "Ideas / Technology / Impact",
@@ -12,9 +15,9 @@ export const SITE = {
   },
   hours: "Mon – Sat, 10:00 AM – 7:00 PM",
   socials: {
-    instagram: "#", // apne links yahan daalein
-    facebook: "#",
-    linkedin: "#",
+    instagram: "https://www.instagram.com/nexbriktechnologies_pvtltd",
+    facebook: "https://www.facebook.com/NEXBRIK",
+    linkedin: "https://www.linkedin.com/company/nexbrikitsolution/",
     youtube: "#",
   },
 };

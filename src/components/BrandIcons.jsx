@@ -1,3 +1,5 @@
+import { SITE } from "../data/site";
+
 // Brand icons as inline SVG (lucide-react no longer ships brand logos)
 const S = ({ children, size = 20, ...p }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" {...p}>{children}</svg>
@@ -18,3 +20,21 @@ export const LinkedinIcon = (p) => (
 export const YoutubeIcon = (p) => (
   <S {...p}><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z" /></S>
 );
+
+const SOCIAL = [
+  ["instagram", "Instagram", InstagramIcon], ["facebook", "Facebook", FacebookIcon],
+  ["linkedin", "LinkedIn", LinkedinIcon], ["youtube", "YouTube", YoutubeIcon],
+];
+
+/** Shows only the social pages that have a real link in site.js. "#" or "" stays hidden. */
+export function SocialLinks({ className, size }) {
+  const items = SOCIAL.filter(([key]) => /^https?:/.test(SITE.socials[key] || ""));
+  if (!items.length) return null;
+  return (
+    <div className={className}>
+      {items.map(([key, label, Icon]) => (
+        <a key={key} href={SITE.socials[key]} target="_blank" rel="noopener" aria-label={label}><Icon size={size} /></a>
+      ))}
+    </div>
+  );
+}

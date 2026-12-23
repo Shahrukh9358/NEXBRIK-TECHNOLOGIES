@@ -1,33 +1,32 @@
-import { useEffect } from "react";
 import Hero from "../sections/home/Hero";
-import Services from "../sections/home/Services";
+import FeaturedServices from "../sections/home/FeaturedServices";
+import Solutions from "../sections/home/Solutions";
 import {
-  Outcomes, Statement, AiSolutions, LocalBusiness, About, Technologies, Industries,
-  Engagement, Plans, Process, Careers, Contact,
+  Commitments, WorkPreview, AuditBand, About, Technologies, Engagement, Process, Contact,
 } from "../sections/home/Sections";
 import { SectionHead, Faq } from "../components/ui";
+import { useSeo } from "../components/useSeo";
 import { FAQ } from "../data/home";
 
 export default function Home() {
-  useEffect(() => {
-    document.title = "NEXBRIK TECHNOLOGIES | Software Development, Apps, SaaS & Digital Marketing Company";
-  }, []);
+  useSeo({
+    title: "NEXBRIK TECHNOLOGIES | Software Development, Apps, SaaS & Digital Marketing Company",
+    description: "Websites, mobile apps, business software, e-commerce, SEO, ads and social media for local businesses, brands and startups in India. Written quotation before work starts.",
+    path: "/",
+  });
 
   return (
     <main>
       <Hero />
-      <Outcomes />
-      <Services />
-      <Statement />
-      <AiSolutions />
-      <LocalBusiness />
+      <Commitments />
+      <FeaturedServices />
+      <Solutions />
+      <WorkPreview />
+      <AuditBand />
       <About />
       <Technologies />
-      <Industries />
-      <Engagement />
-      <Plans />
       <Process />
-      <Careers />
+      <Engagement />
       <Contact />
       <section className="section" id="faq">
         <div className="container">

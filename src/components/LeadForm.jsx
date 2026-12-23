@@ -2,11 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { Send, CheckCircle2, RotateCcw } from "lucide-react";
 import { CONFIG, waLink } from "../data/site";
+import { rememberSent, spamCheck } from "./spamGuard";
 
 const ejsReady = !!(CONFIG.emailjs.publicKey && CONFIG.emailjs.serviceId && CONFIG.emailjs.templateId);
 const sheetReady = !!CONFIG.googleSheetUrl;
 
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/** The same enquiry as a WhatsApp message, for when the form cannot be sent. */
+const whatsappText = (d) => ["Hi NEXBRIK TECHNOLOGIES, this is my enquiry:",
+  ...[["Name", d.name], ["Phone", d.phone], ["Email", d.email], ["Company", d.organization], ["City", d.city],
+    ["Interested in", d.interest], ["Budget", d.budget], ["Mode", d.mode], ["Message", d.message]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
+].join("\n");
 
 /** All enquiry details as one ready-made HTML block — the EmailJS template only needs {{{details_html}}}. */
 function detailsHtml(d, isTraining, wa) {
@@ -36,11 +43,14 @@ function detailsHtml(d, isTraining, wa) {
  */
 export default function LeadForm({ variant = "business", formName, interests, interestGroups }) {
   const formRef = useRef(null);
+  const openedAt = useRef(0); // when the form appeared, for the spam check
   const [interest, setInterest] = useState("");
   const [status, setStatus] = useState(null); // {type, msg}
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null); // name of the person after a successful submit
   const isTraining = variant === "training";
+
+  useEffect(() => { openedAt.current = Date.now(); }, []);
 
   // Buttons elsewhere (plans, services…) can pre-select an option
   useEffect(() => {
@@ -57,7 +67,6 @@ export default function LeadForm({ variant = "business", formName, interests, in
   const onSubmit = async (ev) => {
     ev.preventDefault();
     const form = formRef.current;
-    if (form.elements.website_hp.value) return; // spam bot
 
     const phone = form.elements.phone.value.replace(/\D/g, "");
     if (!form.elements.name.value.trim()) { setStatus({ type: "err", msg: "Please enter your name." }); return; }
@@ -69,6 +78,19 @@ export default function LeadForm({ variant = "business", formName, interests, in
     data.form_name = formName;
     data.page = window.location.pathname;
     data.submitted_at = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+
+    const onWhatsApp = (text) => <a href={waLink(whatsappText(data))} target="_blank" rel="noopener"><u>{text}</u></a>;
+    const blocked = spamCheck({ hidden: form.elements.website_hp.value, openedAt: openedAt.current, data });
+    form.elements.website_hp.value = ""; // if a browser's autofill filled it, the next try works
+    if (blocked) {
+      setStatus({ type: "err", msg: {
+        phone: "Please enter a valid 10-digit mobile number.",
+        fast: "Please check your details once and press send again.",
+        limit: <>You have already sent a few enquiries. For anything more, please {onWhatsApp("message us on WhatsApp")}.</>,
+        spam: <>Your message was not sent. Please remove any links and try again, or {onWhatsApp("send it on WhatsApp")}.</>,
+      }[blocked] });
+      return;
+    }
 
     setStatus(null);
     setSending(true);
@@ -85,15 +107,17 @@ export default function LeadForm({ variant = "business", formName, interests, in
       Object.entries(data).forEach(([k, v]) => fd.append(k, v));
       jobs.push(fetch(CONFIG.googleSheetUrl, { method: "POST", mode: "no-cors", body: fd }));
     }
-    if (!jobs.length) console.warn("[LeadForm] No form backend configured — add VITE_GOOGLE_SHEET_URL in .env (see README).");
+    // Never show "Thank you" when the enquiry had nowhere to go
+    if (!jobs.length) console.error("[LeadForm] No form backend configured. Add the VITE_EMAILJS_* values to .env / hosting settings (see README).");
     const [res] = await Promise.all([Promise.allSettled(jobs), new Promise((r) => setTimeout(r, 700))]);
     setSending(false);
 
-    if (!jobs.length || res.some((r) => r.status === "fulfilled")) {
+    if (res.some((r) => r.status === "fulfilled")) {
+      rememberSent();
       form.reset(); setInterest("");
       setDone(data.name.split(" ")[0]);
     } else {
-      setStatus({ type: "err", msg: <>Couldn't send right now — please check your internet and try again, or <a href={waLink(`Hi NEXBRIK TECHNOLOGIES, I'm ${data.name}. Interested in: ${data.interest}`)} target="_blank" rel="noopener"><u>message us on WhatsApp</u></a>.</> });
+      setStatus({ type: "err", msg: <>We couldn't send your message right now. Your details are still in the form. Please try again, or {onWhatsApp("send them on WhatsApp")}.</> });
     }
   };
 

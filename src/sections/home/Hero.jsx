@@ -1,12 +1,8 @@
-import { ArrowRight, BadgeCheck, TrendingUp, ShieldCheck, Search, ShoppingBag, Layout, Cloud } from "lucide-react";
+import { ArrowRight, BadgeCheck, Search, ShoppingBag, Layout, Cloud } from "lucide-react";
 import HashLink from "../../components/HashLink";
-import { Typed } from "../../components/ui";
+import { HeroMock } from "../../components/Mockups";
 import { FacebookIcon, YoutubeIcon } from "../../components/BrandIcons";
 import { TICKER } from "../../data/home";
-import { IMG, img } from "../../data/images";
-
-const WORDS = ["Businesses", "Startups", "Brands", "E-commerce", "Local Shops", "Retailers"];
-const BARS = [35, 48, 42, 60, 55, 72, 68, 84, 78, 95];
 
 export default function Hero() {
   return (
@@ -14,38 +10,23 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="reveal">
           <span className="eyebrow">Ideas / Technology / Impact</span>
-          <h1>Modern software &amp; digital growth for<br /><Typed words={WORDS} /></h1>
+          <h1>Websites, apps and marketing that <span className="hl">bring you customers</span></h1>
           <p className="hero-lead">
-            NEXBRIK TECHNOLOGIES builds secure, scalable websites, apps and SaaS software — and grows them with
-            data-driven marketing, AI automation and creative content. One partner, from idea to impact.
+            We design and build your website, app or business software. Then we help people find it through Google, ads
+            and social media.
           </p>
           <div className="hero-actions">
-            <HashLink to="/#contact" className="btn btn-primary">Discuss Your Requirements <ArrowRight /></HashLink>
-            <HashLink to="/#services" className="btn btn-ghost-light">Explore Services</HashLink>
+            <HashLink to="/contact" className="btn btn-primary">Get a Free Consultation <ArrowRight /></HashLink>
+            <HashLink to="/work" className="btn btn-ghost-light">See Our Work</HashLink>
           </div>
           <ul className="hero-points">
             <li><BadgeCheck /> Free consultation</li>
-            <li><BadgeCheck /> 100% confidential · NDA</li>
-            <li><BadgeCheck /> Transparent pricing</li>
+            <li><BadgeCheck /> NDA on request</li>
+            <li><BadgeCheck /> Price in writing before work starts</li>
           </ul>
         </div>
 
-        <div className="hero-visual-x reveal">
-          <div className="hero-photo">
-            <img src={img(IMG.heroTeam, 1100, 1250)} alt="NEXBRIK TECHNOLOGIES team collaborating on a software project" fetchpriority="high" />
-          </div>
-          <div className="float-badge b2"><TrendingUp /> Growth-focused</div>
-          <div className="mini-dash">
-            <div className="mock-bar"><i className="d" /><i className="d" /><i className="d" /><span>growth dashboard</span></div>
-            <div className="kpis">
-              <div className="kpi"><small>Visits</small><b>12.4k</b><em>▲</em></div>
-              <div className="kpi"><small>Leads</small><b>486</b><em>▲</em></div>
-              <div className="kpi"><small>ROAS</small><b>4.2x</b><em>▲</em></div>
-            </div>
-            <div className="chart">{BARS.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
-          </div>
-          <div className="float-badge b3"><ShieldCheck /> Secure &amp; scalable</div>
-        </div>
+        <div className="hero-mock reveal"><HeroMock /><small>Sample designs by our team</small></div>
       </div>
 
       <div className="container platforms reveal">

@@ -1,34 +1,34 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-  Phone, Mail, GraduationCap, ChevronDown, Menu, X, Store, ShoppingBag, Rocket, School, FileCheck,
-  CalendarCheck, UserCheck, Building2, Workflow, HelpCircle, Briefcase, Clock,
+  Phone, Mail, GraduationCap, ChevronDown, Menu, X, FileCheck, CalendarCheck, UserCheck, Workflow, Clock,
 } from "lucide-react";
 import HashLink from "./HashLink";
 import { SITE } from "../data/site";
-import { SERVICE_GROUPS, servicesIn } from "../data/services";
-import { InstagramIcon, FacebookIcon, LinkedinIcon, YoutubeIcon } from "./BrandIcons";
+import { SERVICE_GROUPS, servicePath, servicesIn } from "../data/services";
+import { SOLUTIONS } from "../data/solutions";
+import { SocialLinks } from "./BrandIcons";
 
 const MEGA = [
   {
     // Built from the services data, so the menu always matches the Services section
     label: "Services",
     services: true,
-    cols: SERVICE_GROUPS.map((g) => [g.title, servicesIn(g.key).map((s) => [s.icon, s.menu || s.title, `/#svc-${s.key}`])]),
-    promo: { title: "Not sure what you need?", text: "Get a free consultation and a clear roadmap for your business.", cta: "Talk to an Expert", to: "/#contact" },
+    cols: SERVICE_GROUPS.map((g) => [g.title, servicesIn(g.key).map((s) => [s.icon, s.menu || s.title, servicePath(s.key), !!s.featured])]),
+    promo: { title: "Not sure what you need?", text: "Get a free consultation and a clear roadmap for your business.", cta: "Talk to an Expert", to: "/contact", all: "/services" },
   },
   {
     label: "Solutions",
     cols: [
-      ["By Business", [[Store, "Local Business Growth", "/#local"], [ShoppingBag, "E-commerce Brands", "/#svc-ecom"], [Rocket, "Startups & MVPs", "/#svc-saas"], [School, "School ERP & Websites", "/#svc-saas"]]],
-      ["Engagement Models", [[FileCheck, "Fixed-Price Projects", "/#engage"], [CalendarCheck, "Monthly Growth Plans", "/#plans"], [UserCheck, "Hire Dedicated Developer", "/#engage"]]],
-      ["Company", [[Building2, "About NEXBRIK TECHNOLOGIES", "/about"], [Workflow, "How We Work", "/#process"], [Briefcase, "Careers", "/#careers"], [HelpCircle, "FAQ", "/#faq"]]],
+      ["Local business", SOLUTIONS.slice(0, 4).map((s) => [s.icon, s.title, `/#sol-${s.key}`])],
+      ["Growing business", SOLUTIONS.slice(4).map((s) => [s.icon, s.title, `/#sol-${s.key}`])],
+      ["How we work", [[FileCheck, "One-time project", "/#engage"], [CalendarCheck, "Monthly marketing", "/#engage"], [UserCheck, "Hire a developer", "/#engage"], [Workflow, "Our process", "/#process"]]],
     ],
-    promo: { title: "Local business owner?", text: "Get a free audit of your Google profile, social pages and website.", cta: "Free Audit", to: "/#contact", enquiry: "Local Business Growth Package" },
+    promo: { title: "Local business owner?", text: "Get a free audit of your Google profile, social pages and website.", cta: "Free Audit", to: "/contact", enquiry: "Local Business Growth Package" },
   },
 ];
 
-const LINKS = [["Industries", "/#industries"], ["Technologies", "/#tech"], ["Plans", "/#plans"], ["About", "/about"]];
+const LINKS = [["Our Work", "/work"], ["About", "/about"]];
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -64,12 +64,7 @@ export default function Header() {
               ? <Link to="/training" className="hide-sm"><GraduationCap /> Admissions open — Training &amp; Internships</Link>
               : SITE.hours && <span className="hide-sm"><Clock /> Support: {SITE.hours}</span>}
           </div>
-          <div className="t-socials">
-            <a href={SITE.socials.instagram} aria-label="Instagram"><InstagramIcon size={14} /></a>
-            <a href={SITE.socials.facebook} aria-label="Facebook"><FacebookIcon size={14} /></a>
-            <a href={SITE.socials.linkedin} aria-label="LinkedIn"><LinkedinIcon size={14} /></a>
-            <a href={SITE.socials.youtube} aria-label="YouTube"><YoutubeIcon size={14} /></a>
-          </div>
+          <SocialLinks className="t-socials" size={14} />
         </div>
       </div>
 
@@ -106,16 +101,18 @@ export default function Header() {
                             </button>
                           )}
                           <div className="mega-links" id={`${colId}-links`}>
-                            {items.map(([Icon, label, to]) => (
-                              <HashLink key={label} to={to} onClick={close}><Icon /> {label}</HashLink>
+                            {items.map(([Icon, label, to, popular]) => (
+                              <HashLink key={label} to={to} onClick={close}><Icon /> {label}{popular && <span className="mega-pop">Popular</span>}</HashLink>
                             ))}
                           </div>
                         </div>
                       );
                     })}
+                    {m.promo.all && <HashLink to={m.promo.all} className="mega-all" onClick={close}>View all services</HashLink>}
                     <div className="mega-promo">
                       <div><b>{m.promo.title}</b><p>{m.promo.text}</p></div>
                       <HashLink to={m.promo.to} enquiry={m.promo.enquiry} className="btn btn-primary" onClick={close}>{m.promo.cta}</HashLink>
+                      {m.promo.all && <HashLink to={m.promo.all} className="btn btn-ghost-light" onClick={close}>View all services</HashLink>}
                     </div>
                   </div>
                 </div>
@@ -131,7 +128,7 @@ export default function Header() {
           </nav>
 
           <div className="nav-cta">
-            <HashLink to="/#contact" className="btn btn-primary btn-quote">Contact us</HashLink>
+            <HashLink to="/contact" className="btn btn-primary btn-quote">Contact us</HashLink>
             <button className="nav-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}>
               {menuOpen ? <X /> : <Menu />}
